@@ -1,0 +1,27 @@
+<html>
+<head>
+	<title></title>
+</head>
+<body style="height: auto; min-height: auto;">
+<p>Hello,</p>
+
+<p>A new Work Statement has been submitted for your approval.</p>
+
+<p>Work Statement Details:</p>
+
+<p>Work Statement: {{{Work_Statement__c.Name}}}<br />
+Client: {{{Work_Statement__c.Client__c}}}<br />
+Amount: {{{Work_Statement__c.Amount__c}}}<br />
+Start Date: {{{Work_Statement__c.Start_Date__c}}}<br />
+End Date: {{{Work_Statement__c.End_Date__c}}}<br />
+Description: {{{Work_Statement__c.Description__c}}}<br />
+Approval Status: {{{Work_Statement__c.Approval_Status__c}}}</p>
+
+<p>Action Required:</p>
+
+<p>Please review the Work Statement in Salesforce and approve or reject the request.</p>
+
+<p>Thank you,<br />
+TalentBridge Approval Management Team</p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<html>
+<head>
+	<title></title>
+</head>
+<body style="height: auto; min-height: auto;">
+<p>Hello,</p>
+
+<p>Your Work Statement has been successfully approved by the assigned manager.</p>
+
+<p><strong>Work Statement Details</strong></p>
+
+<p>Work Statement: {{{Work_Statement__c.Name}}}</p>
+
+<p>Client: {{{Work_Statement__c.Client__c}}}</p>
+
+<p>Amount: {{{Work_Statement__c.Amount__c}}}</p>
+
+<p>Start Date: {{{Work_Statement__c.Start_Date__c}}}</p>
+
+<p>End Date: {{{Work_Statement__c.End_Date__c}}}</p>
+
+<p>Approval Status: Approved</p>
+
+<p>Your Work Statement has been approved and is now unlocked for further editing.</p>
+
+<p>Thank you,<br />
+TalentBridge Approval Management Team</p>
+</body>
+</html>
