@@ -1,0 +1,142 @@
+
+<template>
+    <lightning-card title="Employer Search" icon-name="standard:account">
+
+        <div class="slds-p-around_medium">
+
+            <!-- Search Filters -->
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-input
+                        label="Employer Name"
+                        name="nameFilter"
+                        value={filters.nameFilter}
+                        onchange={handleFilterChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-input
+                        label="Billing City"
+                        name="billingCityFilter"
+                        value={filters.billingCityFilter}
+                        onchange={handleFilterChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-input
+                        label="Domain"
+                        name="domainFilter"
+                        value={filters.domainFilter}
+                        onchange={handleFilterChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6" padding="around-small">
+                    <lightning-input
+                        label="Industry"
+                        name="industryFilter"
+                        value={filters.industryFilter}
+                        onchange={handleFilterChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Search Button -->
+            <div class="slds-m-top_medium">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}>
+                </lightning-button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading employers"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <!-- Error Message -->
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Employer Datatable -->
+            <template if:true={employers.length}>
+                <div class="slds-m-top_large">
+
+                    <p class="slds-m-bottom_small">
+                        Total Employers: {totalRecords}
+                    </p>
+
+                    <lightning-datatable
+                        key-field="Id"
+                        data={employers}
+                        columns={columns}
+                        sorted-by={datatableSortBy}
+                        sorted-direction={datatableSortDirection}
+                        onsort={handleSort}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+
+                </div>
+            </template>
+
+            <!-- No Records Message -->
+            <template if:false={employers.length}>
+                <template if:false={isLoading}>
+                    <p class="slds-m-top_medium">
+                        No employers found.
+                    </p>
+                </template>
+            </template>
+
+            <!-- Pagination Controls -->
+            <div class="slds-m-top_large slds-align_absolute-center">
+
+                <lightning-button
+                    label="First"
+                    onclick={handleFirst}
+                    disabled={disableFirst}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Previous"
+                    onclick={handlePrevious}
+                    disabled={disablePrevious}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+
+                <lightning-button
+                    label="Next"
+                    onclick={handleNext}
+                    disabled={disableNext}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+
+                <lightning-button
+                    label="Last"
+                    onclick={handleLast}
+                    disabled={disableLast}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+
+            </div>
+
+            <!-- Page Information -->
+            <p class="slds-m-top_small slds-text-align_center">
+                {pageInformation}
+            </p>
+
+        </div>
+
+    </lightning-card>
+</template>
