@@ -1,0 +1,86 @@
+<template>
+    <lightning-card title={formTitle} icon-name="standard:record">
+        <div class="slds-p-around_medium">
+
+            <lightning-record-edit-form
+                object-api-name={objectApiName}
+                record-id={recordId}
+                onsuccess={handleSuccess}
+                onerror={handleError}>
+
+                <lightning-messages></lightning-messages>
+
+                <!-- Consultant Fields -->
+                <template if:true={isConsultant}>
+
+                    <lightning-input-field
+                        field-name="First_Name__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Last_Name__c"
+                        required>
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="DOB__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Gender__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Email__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Married__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Education__c">
+                    </lightning-input-field>
+
+                </template>
+
+                <!-- Employer / Account Fields -->
+                <template if:true={isAccount}>
+
+                    <lightning-input-field
+                        field-name="Name"
+                        required>
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Domain__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="Industry">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="BillingCity">
+                    </lightning-input-field>
+
+                    <lightning-input-field
+                        field-name="HR_Contact__c">
+                    </lightning-input-field>
+
+                </template>
+
+                <div class="slds-m-top_medium slds-align_absolute-center">
+
+                    <lightning-button
+                        label="Save"
+                        variant="brand"
+                        type="submit">
+                    </lightning-button>
+
+                </div>
+
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+</template>
