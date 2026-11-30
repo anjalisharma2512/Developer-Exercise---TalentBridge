@@ -7,28 +7,25 @@ export default class CustomRecordForm extends NavigationMixin(LightningElement) 
 
     @api recordId;
     @api objectApiName;
-
     objectType;
 
-    // Get current page reference
     @wire(CurrentPageReference)
     getPageReference(pageRef) {
         if (pageRef) {
-            this.objectType = pageRef.attributes?.objectApiName;
+            this.objectType =
+                pageRef.state?.c__objectApiName ||
+                pageRef.attributes?.objectApiName;
         }
     }
 
-    // Determine the object API name
     get effectiveObjectApiName() {
         return this.objectApiName || this.objectType;
     }
 
-    // Check whether current object is Consultant
     get isConsultant() {
         return this.effectiveObjectApiName === 'Consultant__c';
     }
 
-    // Check whether current object is Account
     get isAccount() {
         return this.effectiveObjectApiName === 'Account';
     }
