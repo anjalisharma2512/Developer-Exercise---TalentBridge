@@ -1,26 +1,43 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import { NavigationMixin } from 'lightning/navigation';
+import { NavigationMixin, CurrentPageReference } from 'lightning/navigation';
+import { CloseActionScreenEvent } from 'lightning/actions';
 
 export default class CustomRecordForm extends NavigationMixin(LightningElement) {
+
     @api recordId;
     @api objectApiName;
 
-    //check whether current object is Consultant
+    objectType;
+
+    // Get current page reference
+    @wire(CurrentPageReference)
+    getPageReference(pageRef) {
+        if (pageRef) {
+            this.objectType = pageRef.attributes?.objectApiName;
+        }
+    }
+
+    // Determine the object API name
+    get effectiveObjectApiName() {
+        return this.objectApiName || this.objectType;
+    }
+
+    // Check whether current object is Consultant
     get isConsultant() {
-        return this.objectApiName === 'Consultant__c';
+        return this.effectiveObjectApiName === 'Consultant__c';
     }
 
-    //check whether current object is Account
+    // Check whether current object is Account
     get isAccount() {
-        return this.objectApiName === 'Account';
+        return this.effectiveObjectApiName === 'Account';
     }
 
-    //dynamic form title
+    // Dynamic form title
     get formTitle() {
         const objectName = this.isConsultant
             ? 'Consultant'
-            : 'Account';
+            : 'Employer';
 
         const action = this.recordId
             ? 'Edit'
@@ -29,40 +46,38 @@ export default class CustomRecordForm extends NavigationMixin(LightningElement) 
         return `${action} ${objectName}`;
     }
 
-    //after saving
+    // Cancel action
+    handleCancel() {
+        this.dispatchEvent(new CloseActionScreenEvent());
+    }
+
+    // After successfully saving the record
     handleSuccess(event) {
         const savedRecordId = event.detail.id;
-
-        console.log('Saved Record ID:', savedRecordId);
-        console.log('Object API Name:', this.objectApiName);
-
-        const objectName = this.objectApiName === 'Consultant__c'
-            ? 'Consultant'
-            : 'Account';
 
         this.dispatchEvent(
             new ShowToastEvent({
                 title: 'Success',
-                message: `${objectName} created successfully!`,
+                message: `${this.isConsultant ? 'Consultant' : 'Employer'} saved successfully!`,
                 variant: 'success'
             })
         );
 
-        if (savedRecordId) {
-            this[NavigationMixin.Navigate]({
-                type: 'standard__recordPage',
-                attributes: {
-                    recordId: savedRecordId,
-                    objectApiName: this.objectApiName,
-                    actionName: 'view'
-                }
-            });
-        } else {
-            console.error('No saved record ID received:', event.detail);
-        }
+        // Close Quick Action
+        this.dispatchEvent(new CloseActionScreenEvent());
+
+        // Navigate to the saved record
+        this[NavigationMixin.Navigate]({
+            type: 'standard__recordPage',
+            attributes: {
+                recordId: savedRecordId,
+                objectApiName: this.effectiveObjectApiName,
+                actionName: 'view'
+            }
+        });
     }
 
-    // called when save fails
+    // Handle errors while saving
     handleError(event) {
         this.dispatchEvent(
             new ShowToastEvent({
@@ -72,5 +87,4 @@ export default class CustomRecordForm extends NavigationMixin(LightningElement) 
             })
         );
     }
-
-}  
+}
