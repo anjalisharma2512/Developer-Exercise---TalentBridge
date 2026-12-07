@@ -3,7 +3,7 @@
         <div class="slds-p-around_medium">
 
             <lightning-record-edit-form
-                object-api-name={effectiveObjectApiName}
+                object-api-name={objectApiName}
                 record-id={recordId}
                 onsuccess={handleSuccess}
                 onerror={handleError}>
@@ -73,18 +73,13 @@
                 <div class="slds-m-top_medium slds-align_absolute-center">
 
                     <lightning-button
-                        label="Cancel"
-                        onclick={handleCancel}
-                        class="slds-m-right_small">
-                    </lightning-button>
-
-                    <lightning-button
                         label="Save"
                         variant="brand"
                         type="submit">
                     </lightning-button>
 
                 </div>
+
             </lightning-record-edit-form>
         </div>
     </lightning-card>
