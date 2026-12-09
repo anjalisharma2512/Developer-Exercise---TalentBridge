@@ -1,0 +1,89 @@
+<template>
+
+    <article class="summary-card">
+
+        <!-- Header -->
+        <template if:true={showHeader}>
+            <div class="card-header">
+                <h2>{title}</h2>
+            </div>
+        </template>
+
+        <div class="card-body">
+
+            <!-- Error message -->
+            <template if:true={errorMessage}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Consultant fields -->
+            <template if:true={hasFields}>
+
+                <div class="fields-grid" style={gridStyle}>
+
+                    <template for:each={fields} for:item="field">
+
+                        <div key={field.fieldName} class="summary-field">
+
+                            <div class="field-label">
+                                {field.label}
+                            </div>
+
+                            <div class="field-value">
+                                {field.value}
+                            </div>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+            </template>
+
+            <!-- Loading -->
+            <template if:true={showLoading}>
+                <lightning-spinner
+                    alternative-text="Loading Consultant details"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <!-- No Field Set selected -->
+            <template if:false={fieldSetName}>
+                <p class="empty-message">
+                    Select a Field Set in Lightning App Builder.
+                </p>
+            </template>
+
+            <!-- No Consultant found -->
+            <template if:false={consultantId}>
+                <template if:true={fieldSetName}>
+                    <template if:false={errorMessage}>
+                        <p class="empty-message">
+                            No Consultant record was found.
+                        </p>
+                    </template>
+                </template>
+            </template>
+
+            <!-- Empty Field Set -->
+            <template if:true={consultantId}>
+                <template if:true={hasLoaded}>
+                    <template if:false={hasFields}>
+                        <template if:false={errorMessage}>
+                            <p class="empty-message">
+                                No fields are available in this Field Set.
+                            </p>
+                        </template>
+                    </template>
+                </template>
+            </template>
+
+        </div>
+
+    </article>
+
+</template>
