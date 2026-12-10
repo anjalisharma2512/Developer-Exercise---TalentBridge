@@ -1,0 +1,38 @@
+<apex:page controller="ConsultantProfilePdfController" showHeader="true" sidebar="false">
+
+    <apex:form>
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Consultant Profile">
+
+            <apex:pageBlockSection columns="1">
+                <apex:outputText value="Review: {!talentReview.Name}" />
+                <apex:outputText value="Consultant: {!consultantName}" />
+            </apex:pageBlockSection>
+
+            <apex:pageBlockButtons location="bottom">
+
+                <button type="button" onclick="openPdf()">
+                    Download Profile PDF
+                </button>
+
+                <apex:commandButton value="Save PDF to Record" action="{!savePdfToRecord}" />
+
+            </apex:pageBlockButtons>
+
+        </apex:pageBlock>
+    </apex:form>
+
+    <script>
+        function openPdf() {
+            var reviewId = '{!JSENCODE($CurrentPage.parameters.id)}';
+
+            var pdfUrl =
+                '/apex/ConsultantProfilePdf?id=' +
+                encodeURIComponent(reviewId);
+
+            window.open(pdfUrl, '_blank');
+        }
+    </script>
+
+</apex:page>
