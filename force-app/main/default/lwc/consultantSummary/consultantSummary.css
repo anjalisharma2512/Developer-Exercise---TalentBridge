@@ -1,0 +1,54 @@
+.summary-card {
+    background: white;
+    border: 1px solid #dddbda;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 16px;
+    border-bottom: 1px solid #dddbda;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.fields-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.summary-field {
+    padding: 12px;
+    background: #f8f8f8;
+    border-radius: 5px;
+}
+
+.field-label {
+    color: #706e6b;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.field-value {
+    color: #181818;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.empty-message {
+    color: #706e6b;
+    padding: 12px 0;
+}
+
+.error-message {
+    color: #ba0517;
+    padding: 12px 0;
+}

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <apiVersion>68.0</apiVersion>
+
+    <isExposed>true</isExposed>
+
+    <masterLabel>Achievement Timeline</masterLabel>
+
+    <description>
+        Displays consultant achievements or feedback grouped by year.
+    </description>
+
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+
+            <!-- General Configuration -->
+
+            <property
+                name="title"
+                type="String"
+                label="Title"
+                default="Consultant Achievements" />
+
+            <property
+                name="objectName"
+                type="String"
+                label="Object API Name"
+                default="Achievement__c" />
+
+            <property
+                name="recordTypeName"
+                type="String"
+                label="Record Type Developer Name"
+                default="" />
+
+            <property
+                name="dateField"
+                type="String"
+                label="Date Field API Name"
+                default="Date__c" />
+
+            <property
+                name="consultantField"
+                type="String"
+                label="Consultant Field API Name"
+                default="Consultant__c" />
+
+            <property
+                name="fieldSetName"
+                type="String"
+                label="Generic Field Set Name"
+                default="" />
+
+            <!-- Achievement Configuration -->
+
+            <property
+                name="headerFieldSet"
+                type="String"
+                label="Header Field Set"
+                default="Achievement_Header" />
+
+            <property
+                name="scoresFieldSet"
+                type="String"
+                label="Scores Field Set"
+                default="Achievement_Scores" />
+
+            <property
+                name="detailsFieldSet"
+                type="String"
+                label="Details Field Set"
+                default="Achievement_Details" />
+
+            <!-- Sorting -->
+
+            <property
+                name="sortOrder"
+                type="String"
+                label="Sort Order"
+                default="Newest First" />
+
+
+            <property
+                name="employerHeaderFieldSetName"
+                type="String"
+                label="Employer Header Field Set"
+            />
+            <property
+                name="employerCommentsFieldSetName"
+                type="String"
+                label="Employer Comments Field Set"
+            />
+            <property
+                name="showYearAverage"
+                type="Boolean"
+                label="Show Year Average"
+                default="false"
+            />
+            <property
+                name="showAchievementCount"
+                type="Boolean"
+                label="Show Achievement Count"
+                default="false"
+            />
+            <property
+                name="showNewAchievementButton"
+                type="Boolean"
+                label="Show New Achievement Button"
+                default="false"
+            />
+
+
+        </targetConfig>
+    </targetConfigs>
+
+</LightningComponentBundle>

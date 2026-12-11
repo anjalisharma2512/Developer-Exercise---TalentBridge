@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Achievement Refresh</masterLabel>
+    <isExposed>true</isExposed>
+    <description>
+        Notifies Achievement Timeline components when a new Achievement is created.
+    </description>
+    <lightningMessageFields>
+        <fieldName>consultantId</fieldName>
+        <description>Consultant whose Achievement records changed.</description>
+    </lightningMessageFields>
+</LightningMessageChannel>
