@@ -13,18 +13,6 @@ public with sharing class RecruitmentService {
             throw new RecruitmentException('Invalid employer Id');
         }
         
-        List<Account> employers = [
-            SELECT Id
-            FROM Account
-            WHERE Id = :employerId
-            WITH USER_MODE
-            LIMIT 1
-        ];
-        
-        if (employers.isEmpty()) {
-            throw new RecruitmentException('Employer not found');
-        }
-        
         List<String> names = new List<String>();
         Set<Id> consultantIds = new Set<Id>();
         
@@ -61,18 +49,33 @@ public with sharing class RecruitmentService {
     
     //2. Map of employer Ids to sets of consultant Ids
     
-    public static Map<Id, Set<Id>> getConsultantsByEmployer() {
+    public static Map<Id, Set<Id>> getConsultantsByEmployer(Set<Id> employerIds) {
         
         Map<Id, Set<Id>> employerConsultants =
             new Map<Id, Set<Id>>();
         
-        List<Hiring__c> hirings = [
-        SELECT Employer__c, Consultant__c
-        FROM Hiring__c
-        WHERE Employer__c != null
-        AND Consultant__c != null
-        WITH USER_MODE
-    ];
+        // if employer id is provided
+        if(employerIds != null && !employerIds.isEmpty()) {
+            for(Id employerId : employerIds) {
+                if(employerId == null || employerId.getSobjectType() != Account.SObjectType) {
+                    throw new RecruitmentException('Invalid employer Id.');
+                }
+            }
+        }
+        List<Hiring__c> hirings ;
+        
+        if(employerIds == null || employerIds.isEmpty()) {
+            hirings = [ 
+                SELECT Employer__c, Consultant__c
+                FROM Hiring__c
+                WITH USER_MODE];
+        } else {
+            hirings = [
+                SELECT Employer__c, Consultant__c
+                FROM Hiring__c
+                WHERE Employer__c IN :employerIds
+                WITH USER_MODE];
+        }
         
         if (hirings.isEmpty()) {
             throw new RecruitmentException(
@@ -98,65 +101,7 @@ public with sharing class RecruitmentService {
         return employerConsultants;
     }
     
-    
-    //2. extra version of second
-    
-    public static Map<Id, Set<Id>> getConsultantsByEmployersExtra(
-        Set<Id> employerIds
-    ) {
-        
-        if (employerIds == null || employerIds.isEmpty()) {
-            throw new RecruitmentException(
-                'Employer Ids cannot be null or empty'
-                );
-        }
-        
-        for (Id employerId : employerIds) {
-            
-            if (employerId == null ||
-            employerId.getSObjectType() != Account.SObjectType) {
-                
-                throw new RecruitmentException(
-                    'Invalid employer Id: ' + employerId
-                    );
-            }
-        }
-        
-        Map<Id, Set<Id>> employerConsultants =
-            new Map<Id, Set<Id>>();
-        
-        List<Hiring__c> hirings = [
-        SELECT Employer__c, Consultant__c
-        FROM Hiring__c
-        WHERE Employer__c IN :employerIds
-        AND Consultant__c != null
-        WITH USER_MODE
-    ];
-        
-        if (hirings.isEmpty()) {
-            throw new RecruitmentException(
-                'No hiring records found for given employers'
-                );
-        }
-        
-        for (Hiring__c hiring : hirings) {
-            
-            Id employerId = hiring.Employer__c;
-            Id consultantId = hiring.Consultant__c;
-            
-            if (!employerConsultants.containsKey(employerId)) {
-                employerConsultants.put(
-                    employerId,
-                new Set<Id>()
-                    );
-            }
-            
-            employerConsultants.get(employerId).add(consultantId);
-        }
-        
-        return employerConsultants;
-    }
-    
+
     //3. count working days between two dates
     public static Integer countWorkingDays(Date startDate, Date endDate) {
         if (startDate == null || endDate == null) {
